@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+a {
+  color: var(--color-blue-600);
+}
+a:hover {
+  text-decoration: underline;
+}
+
+p,
+li {
+  max-width: 80ch;
+}

@@ -1,0 +1,20 @@
+---
+import { Picture } from "astro:assets";
+
+interface Props {
+  image: ImageMetadata;
+  name: string;
+}
+
+const { image, name } = Astro.props;
+---
+
+<div class="max-w-[300px] bg-white rounded-md overflow-hidden">
+  <Picture
+    src={image}
+    formats={["aviv", "webp"]}
+    alt={name}
+    class="aspect-1/1 object-cover"
+  />
+  <div class="p-6 font-bold">{name}</div>
+</div>

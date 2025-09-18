@@ -1,16 +1,200 @@
 ---
-
+import crepeMaker from "../assets/crepe_maker.jpg";
+import Card from "../components/Card.astro";
+import Section from "../components/Section.astro";
+import ProductCard from "../components/ProductCard.astro";
+import Layout from "../layouts/Default.astro";
+import "../styles/global.css";
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout lang="en">
+  <header class="grid grid-cols-2 items-center mt-24 mb-24">
+    <div>
+      <h1 class="text-4xl font-extrabold mb-6">Leihbase</h1>
+
+      <p class="text-lg font-semibold leading-relaxed mb-6">
+        <a
+          href="https://github.com/leihbase/leihbase"
+          class="text-blue-600 hover:underline"
+        >
+          Leihbase
+        </a> is an open-source web application to power Leihladen.
+      </p>
+      <p class="text-lg leading-relaxed mb-6">
+        <strong class="font-semibold"
+          >Leihladen (Borrow Stores, Library-of-Things)</strong
+        >
+        are community-driven spaces where people can borrow items instead of buying
+        them. Whether you're running a local borrow shop or a network of lending
+        locations, Leihbase provides the tools you need to streamline operations,
+        engage users, and promote sustainable sharing.
+      </p>
+    </div>
+    <div class="flex justify-center">
+      <div class="perspective-normal relative">
+        <div
+          data-rotate="follow-mouse"
+          class="rounded-md shadow-gray-300 shadow-[0_0_30px_-5px_var(--tw-shadow-color)]"
+        >
+          <ProductCard image={crepeMaker} name="Crepe Maker (30cm)" />
+        </div>
+        <div
+          data-rotate="follow-mouse"
+          class="absolute -right-5 -bottom-5 px-5 py-2 bg-gray-800 rounded-sm inline-block text-white font-semibold text-lg"
+        >
+          Reserve
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <Section>
+      <h2 class="text-2xl font-bold mb-6">Features</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <Card title="Product overview">
+          <p>
+            Showcase your borrowable products with a clean, intuitive interface.
+          </p>
+        </Card>
+        <Card title="Filtering">
+          <p>
+            Help users find what they need with category-based product
+            filtering.
+          </p>
+        </Card>
+        <Card title="Reservations">
+          <p>
+            Let users reserve items online, with automated email reminders for
+            pickups and returns.
+          </p>
+        </Card>
+        <Card title="Dashboard">
+          <p>
+            Manage reservations, user accounts, and inventory with a powerful
+            back-end.
+          </p>
+        </Card>
+        <Card title="Customizable Design">
+          <p>
+            Adapt the platform's look and feel to match your brand or community.
+          </p>
+        </Card>
+        <Card title="Self-Hosting">
+          <p>Start your own instance of Leihbase with little effort.</p>
+        </Card>
+      </div>
+    </Section>
+
+    <Section>
+      <h2 class="text-2xl font-bold mb-6">
+        Built for Communities, Powered by Open-Source
+      </h2>
+      <p class="mb-4">
+        Leihbase is actively developed and build in collaboration with
+        real-world projects like the
+        <a href="https://leihbar-koeln.de/">Leihbar in Cologne</a>. The codebase
+        is open-source available under the <a
+          href="https://github.com/leihbase/leihbase/blob/next/LICENSE"
+          >GLPv3 License</a
+        >. The service is build with modern tech:
+      </p>
+      <ul class="list-disc pl-6 mb-4">
+        <li>
+          <a href="https://pocketbase.io/" class="text-blue-600 hover:underline"
+            >PocketBase</a
+          >
+          for flexible data management.
+        </li>
+        <li>
+          <a href="https://nuxt.com/" class="text-blue-600 hover:underline"
+            >NuxtJS</a
+          >
+          for fast, server-side rendered pages.
+        </li>
+      </ul>
+    </Section>
+
+    <Section>
+      <h2 class="text-2xl font-bold mb-6">Get Started</h2>
+      <p class="mb-4">Leihbase is easy to start, deploy and customize:</p>
+      <ul class="list-disc pl-6 mb-4">
+        <li>
+          <strong>Docker Support:</strong> Quick setup with pre-configured images
+          for both the <a
+            href="https://hub.docker.com/r/lumocra/leihbase-webapp">web app</a
+          > and <a href="https://hub.docker.com/r/lumocra/leihbase-pb"
+            >back-end</a
+          >.
+        </li>
+        <li>
+          <strong>Fly.io Ready:</strong> Deploy directly to the cloud with included
+          configuration files.
+        </li>
+        <li>
+          <strong>Local Development:</strong> Test and tweak with Docker Compose
+          and Mailhog for email simulation.
+        </li>
+      </ul>
+      <p>
+        <a
+          href="https://github.com/leihbase/leihbase"
+          class="text-blue-600 hover:underline"
+        >
+          Explore the code and contribute on GitHub
+        </a>
+      </p>
+    </Section>
+
+    <Section>
+      <h2 class="text-2xl font-bold mb-6">Join the Sharing Economy</h2>
+      <p class="mb-4">
+        Leihbase is more than software - it's a step toward reducing waste and
+        building stronger communities. Whether you're a volunteer, a nonprofit,
+        or a local initiative, Leihbase helps you focus on what matters:
+        <strong class="font-semibold"
+          >sharing resources, not owning them.</strong
+        >
+      </p>
+      <p>
+        <a
+          href="https://github.com/leihbase/leihbase"
+          class="text-blue-600 hover:underline"
+        >
+          Try Leihbase
+        </a>
+      </p>
+    </Section>
+  </main>
+
+  <footer
+    class="mt-12 pt-6 border-t border-gray-200 text-center text-gray-500 flex justify-center"
+  >
+    <p>
+      © {new Date().getFullYear()} Leihbase. Open-source and community-driven.
+    </p>
+  </footer>
+  <script>
+    (() => {
+      const MAX_X = 3;
+      const MAX_Y = 10;
+      const RANGE_X = 700;
+      const RANGE_Y = 500;
+
+      const followMouse = Array.from(
+        document.querySelectorAll("[data-rotate=follow-mouse]")
+      ) as HTMLElement[];
+
+      document.addEventListener("mousemove", (e) => {
+        followMouse.forEach((elm) => {
+          const rect = elm.getBoundingClientRect();
+          const center = {
+            left: rect.left + rect.width / 2,
+            top: rect.top + rect.height / 2,
+          };
+          elm.style.transform = `rotateX(${Math.round((Math.min(center.top - e.clientY, RANGE_Y) / RANGE_Y) * MAX_X)}deg) rotateY(${Math.round((Math.min(center.left - e.clientX, RANGE_X) / RANGE_X) * MAX_Y * -1)}deg)`;
+        });
+      });
+    })();
+  </script>
+</Layout>
