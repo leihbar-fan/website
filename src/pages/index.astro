@@ -39,12 +39,14 @@ import "../styles/global.css";
         >
           <ProductCard image={crepeMaker} name="Crepe Maker (30cm)" />
         </div>
-        <div
+        <button
+          data-click="confetti"
           data-rotate="follow-mouse"
-          class="absolute -right-5 -bottom-5 px-5 py-2 bg-gray-800 rounded-sm inline-block text-white font-semibold text-lg"
+          aria-hidden="true"
+          class="absolute z-200 cursor-pointer -right-5 -bottom-5 px-5 py-2 bg-gray-800 hover:bg-gray-700 active:bg-gray-900 rounded-sm inline-block text-white font-semibold text-lg"
         >
           Reserve
-        </div>
+        </button>
       </div>
     </div>
   </header>
@@ -138,26 +140,7 @@ import "../styles/global.css";
     </p>
   </footer>
   <script>
-    (() => {
-      const MAX_X = 3;
-      const MAX_Y = 10;
-      const RANGE_X = 700;
-      const RANGE_Y = 500;
-
-      const followMouse = Array.from(
-        document.querySelectorAll("[data-rotate=follow-mouse]")
-      ) as HTMLElement[];
-
-      document.addEventListener("mousemove", (e) => {
-        followMouse.forEach((elm) => {
-          const rect = elm.getBoundingClientRect();
-          const center = {
-            left: rect.left + rect.width / 2,
-            top: rect.top + rect.height / 2,
-          };
-          elm.style.transform = `rotateX(${Math.round((Math.min(center.top - e.clientY, RANGE_Y) / RANGE_Y) * MAX_X)}deg) rotateY(${Math.round((Math.min(center.left - e.clientX, RANGE_X) / RANGE_X) * MAX_Y * -1)}deg)`;
-        });
-      });
-    })();
+    import "../scripts/click-confetti";
+    import "../scripts/follow-mouse";
   </script>
 </Layout>
